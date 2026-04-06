@@ -7,17 +7,16 @@ let content = fs.readFileSync(filePath, 'utf8');
 
 const hash = bcrypt.hashSync('123456789', 10);
 
-const newUser = `  'deybidxb@hotmail.com': {
-    email: 'deybidxb@hotmail.com',
+const newUser = `  'mail@example.com': {
+    email: 'mail@example.com',
     hashedPasswords: [
-      '${hash}', 
-      '', 
-      '', 
+      '${hash}',
+      '',
+      '',
     ],
   },
 };`;
 
-// Replace the last }; in the file which ends the mockDatabase
 content = content.replace(/};\s*$/, newUser);
 
 fs.writeFileSync(filePath, content);

@@ -1,22 +1,4 @@
 {
-  "favorites": [
-    {
-      "id": "2",
-      "name": "Morty Smith",
-      "status": "Alive",
-      "species": "Human",
-      "type": "",
-      "gender": "Male",
-      "image": "https://rickandmortyapi.com/api/character/avatar/2.jpeg"
-    },
-    {
-      "id": "1",
-      "name": "Rick Sanchez",
-      "status": "Alive",
-      "species": "Human",
-      "type": "",
-      "gender": "Male",
-      "image": "https://rickandmortyapi.com/api/character/avatar/1.jpeg"
-    }
-  ]
+  "favorites": [],
+  "$schema": "./node_modules/json-server/schema.json"
 }

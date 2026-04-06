@@ -1,52 +1,133 @@
-# Character Lab RM (Aeroméxico UI Challenge)
+# 🌌 Character Lab: Rick and Morty Edition
 
-A responsive, high-performance web application built with **React 19 & Next.js** to query and display the Rick and Morty API universe, conforming to a strict dark neon aesthetic.
-
-It allows users to search characters, view detailed stats, and manage a favorite character collection utilizing `json-server` and Redux Toolkit.
+Bienvenido a **Character Lab RM**, una plataforma diseñada para explorar, filtrar y gestionar los personajes del universo de Rick and Morty. Este proyecto combina estética con arquitectura basada en **Next.js 15+**, **Redux Saga** y **Atomic Design**.
 
 ---
 
-## 🛠 Instalación y Ejecución
+## 🚀 Inicio Rápido en Desarrollo
 
-Para iniciar el proyecto en tu máquina local, por favor sigue estos pasos:
+Sigue estos pasos para poner en marcha el proyecto en tu entorno local.
 
-1. **Instalar dependencias:**
-   \`\`\`bash
-   npm install
-   \`\`\`
+### Pre-requisitos
 
-2. **Levantar el servicio de la API Local (JSON Server):**
-   Abre una terminal y ejecuta el siguiente comando. Esto levantará nuestro servidor falso en el puerto 3001 para guardar los favoritos localmente.
-   \`\`\`bash
-   npm run server
-   \`\`\`
+- **Node.js**: v18.0.0 o superior.
+- **npm**: v9.0.0 o superior (de preferencia utilizar bun).
 
-3. **Ejecutar el entorno de desarrollo:**
-   Abre **una nueva pestaña/terminal** y ejecuta el proyecto Next.js y React 19:
-   \`\`\`bash
-   npm run dev
-   \`\`\`
+### Paso 1: Instalación de Dependencias
 
-   La aplicación estará disponible en [http://localhost:3000](http://localhost:3000).
+```bash
+bun install
+```
 
-4. **Correr Pruebas Unitarias:**
-   Se ha integrado `jest` junto a `react-testing-library` para verificar los componentes y la lógica de estado. Las pruebas se pueden correr con:
-   \`\`\`bash
-   npm run test
-   \`\`\`
+### Paso 2: Configurar el Backend (Mock API)
+
+El proyecto utiliza `json-server` para la persistencia de favoritos. Debes iniciar el servidor en el puerto **3001**.
+
+```bash
+bun run server
+```
+
+> [!NOTE]
+> Esto iniciará una base de datos local basada en el archivo `db.json`.
+
+### Paso 3: Iniciar el Frontend
+
+En una nueva terminal, ejecuta el servidor de desarrollo de Next.js:
+
+```bash
+bun run dev
+```
+
+La aplicación estará disponible en [http://localhost:3000](http://localhost:3000).
 
 ---
 
-## 💡 Preguntas del Challenge
+## 🏗️ Arquitectura y Estructura del Proyecto
 
-### ¿Qué es lo que más te gustó de TU desarrollo?
-Me encantó la oportunidad de replicar un diseño pixel-perfect utilizando CSS Modules combinados con las capacidades modernas de React 19. Implementar la interfaz para que funcionara dinámicamente y coincidiera con el tema oscuro/neón de Rick And Morty de Figma resultó ser un desafío visualmente muy gratificante. En particular, crear el layout de grid responsivo que priorizaba la usabilidad y la estética (con transiciones fluidas en las tarjetas) fue muy divertido.
+El proyecto sigue una estructura modular y escalable para facilitar el mantenimiento y la extensión de funcionalidades.
 
-### Si hubieras tenido más tiempo ¿qué hubieras mejorado o qué más hubieras hecho?
-1. **Optimización Avanzada de Carga:** Hubiera integrado paginación con "Infinite Scroll" usando `IntersectionObserver`, además de Skeleton loaders más elaborados (y animados) mientras los servicios o la API devuelven repuestas.
-2. **Animaciones Fluidas (Framer Motion o View Transitions):** Hubiera añadido micro-animaciones al entrar y salir del modo Hero detallado, especialmente en móvil, haciendo que la vista se sintiera como un popup o drawer dinámico.
-3. **Persistencia Avanzada y Optimistic UI:** Modificar la lógica de "Favoritos" en Redux no solo para esperar la confirmación de la respuesta HTTP, sino aplicar UI Optimista para que las pulsaciones se sientan instantáneas al usuario incluso con redes lentas.
+```bash
+character-lab-rm/
+├── src/
+│   ├── app/            # Next.js App Router (Páginas y API Routes)
+│   ├── components/     # Componentes de UI y Layout
+│   │   ├── ui/         # Componentes atómicos (Botones, Skeletons, etc.)
+│   │   ├── Characters/ # Componentes específicos de personajes
+│   │   └── layout/     # Header, Sidebar, Footer
+│   ├── features/       # Lógica de dominio (Auth, Favorites)
+│   │   ├── favorites/  # Redux Toolkit Slices + Redux Saga
+│   │   └── auth/       # Lógica de autenticación
+│   ├── store/          # Configuración de Redux Store & Root Saga
+│   ├── services/       # Clientes de API y Fetching
+│   ├── hooks/          # Custom Hooks de React
+│   ├── lib/            # Utilidades y esquemas de validación (Zod)
+│   └── types/          # Definiciones de TypeScript
+├── public/             # Activos estáticos (Imágenes, Lottie JSONs)
+├── db.json             # Base de datos local (json-server)
+└── package.json        # Dependencias y scripts
+```
 
-### Descríbenos un pain point o bug con el que te hayas encontrado y cómo lo solucionaste.
-**Pain point:** Un inconveniente técnico surgió en la instalación de dependencias y emparejamiento con el ecosistema de React 19 y testing (@testing-library/react y @types/react). El salto a la versión más nueva trajo conflictos de `peerDependencies` con Jest y las versiones predeterminadas.
-**Solución:** Tuve que orquestar cuidadosamente las configuraciones de `--legacy-peer-deps` e indicar explícitamente conversiones y tipos de parámetros `any` y `unknown` que el nuevo compilador de Typescript para Next.js no perdonaba en el build, asegurando que las funciones como `.map((char: Character))` fuesen absolutamente predecibles a lo largo del estado de Redux Toolkit. De esta manera aislamos el problema de tipado que pausaba las compilaciones y estandarizamos la respuesta de red.
+### ¿Para qué se usa cada cosa?
+
+- **App Router (`src/app`)**: Maneja el enrutamiento y las API Routes internas que actúan como proxy para evitar problemas de CORS y centralizar la lógica de peticiones.
+- **Features (`src/features`)**: Centraliza la lógica de negocio. Cada feature tiene su propio estado (Redux) y sus efectos secundarios (Sagas).
+- **Redux Saga**: Se utiliza para manejar operaciones asíncronas complejas, como la persistencia dual (primero intenta en la API, si falla, usa `localStorage`).
+- **Shadcn UI + Motion**: Para garantizar una interfaz premium con animaciones fluidas y micro-interacciones.
+
+---
+
+## 🛠️ Sección de Funciones y API
+
+### Redux Actions (Favorites Feature)
+
+Ubicación: `src/features/favorites/store/favoritesSlice.ts`
+
+| Función                 | Parámetros             | Retorno  | Descripción                                              |
+| :---------------------- | :--------------------- | :------- | :------------------------------------------------------- |
+| `fetchFavoritesRequest` | `void`                 | `Action` | Dispara el Saga para obtener favoritos desde el backend. |
+| `addFavoriteRequest`    | `character: Character` | `Action` | Inicia el proceso de agregar un personaje a favoritos.   |
+| `removeFavoriteRequest` | `id: number \| string` | `Action` | Inicia el proceso de eliminación por ID.                 |
+| `fetchFavoritesSuccess` | `items: Character[]`   | `Action` | Actualiza el store con la lista recibida.                |
+| `favoritesFailure`      | `error: string`        | `Action` | Registra el error en el estado global.                   |
+
+### API Routes (Proxy)
+
+Ubicación: `src/app/api/favorites/`
+
+- **GET `/api/favorites`**: Retorna la lista completa de personajes favoritos desde el backend local.
+- **POST `/api/favorites`**: Recibe un `Character` en el body y lo guarda en `db.json`.
+- **DELETE `/api/favorites/[id]`**: Elimina un personaje específico del backend local.
+
+---
+
+## 🌐 Consejos de Despliegue
+
+### 1. Variables de Envío (Vercel/Netlify)
+
+Asegúrate de configurar las variables de entorno en tu plataforma de hosting (Vercel, Netlify, etc.):
+
+- `NEXT_PUBLIC_API_URL`: La URL base de la Rick and Morty API (normalmente `https://rickandmortyapi.com/api`).
+
+### 2. Backend en Producción
+
+Dado que `json-server` es una herramienta de desarrollo, para producción se recomienda:
+
+- **Opción A**: Migrar el backend a un CMS sin cabeza (Contentful, Strapi) o una base de datos real (Supabase, MongoDB).
+- **Opción B**: Utilizar las API Routes de Next.js con un adaptador de base de datos para manejar la persistencia sin servidores externos.
+
+### 3. Rendimiento
+
+El proyecto ya utiliza Skeletons y carga diferida. Para el despliegue, Next.js optimizará automáticamente las imágenes y el JS. No olvides habilitar el cacheo de borde en Vercel para mejorar los tiempos de respuesta de la API.
+
+---
+
+## 🔮 Próximos Pasos
+
+- [ ] **Filtros Avanzados**: Implementar búsqueda por especie y origen.
+- [ ] **Modo Offline**: Mejorar la sincronización de `localStorage` cuando el servidor vuelve a estar en línea.
+- [ ] **Tests de Integración**: Añadir pruebas con Cypress o Playwright para el flujo de favoritos.
+- [ ] **Internacionalización**: Soportar múltiples idiomas (i18n).
+
+---
+
+Desarrollado con ❤️ por **David Raygoza Garcia**.
