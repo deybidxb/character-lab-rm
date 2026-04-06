@@ -4,14 +4,31 @@
 @plugin "daisyui";
 
 body {
-  background: black;
+  background: #1e1e1e;
   color: white;
   font-family: var(--font-poppins);
+  margin: 0;
+  padding: 0;
+}
+* {
+  outline: none;
 }
 .input,
 input {
   border: none;
   box-shadow: none;
+}
+.select {
+  background-color: #3c3e44aa;
+}
+.select:focus-within,
+.select:active,
+.select:focus,
+.select:focus-visible {
+  border-color: #97ce4c;
+}
+.select option {
+  backdrop-filter: blur(8px);
 }
 .login-title {
   text-shadow:

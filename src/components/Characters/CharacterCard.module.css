@@ -1,0 +1,70 @@
+.card {
+  position: relative;
+  border-radius: 8px;
+
+  height: 200px;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.name {
+  color: white;
+  font-weight: 700;
+  font-size: 12px;
+
+  margin: 0;
+}
+
+.likeBtn {
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.likeBtn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.icon {
+  font-weight: bold;
+  color: #bfde42;
+  transition:
+    color 0.2s,
+    fill 0.2s;
+}
+
+.liked .icon {
+  color: #bfde42;
+  fill: #42b4ca;
+}

@@ -20,12 +20,16 @@ const LoginForm = () => {
   useEffect(() => {
     if (state.message) {
       if (state.success) {
-        toast.success(state.message);
+        toast.success(state.message, {
+          className: 'alert alert-sucess',
+        });
         setTimeout(() => {
           router.push('/dashboard');
         }, 1500);
       } else {
-        toast.error(state.message);
+        toast.error(state.message, {
+          className: 'alert alert-error',
+        });
       }
     }
   }, [state, router]);
@@ -84,9 +88,9 @@ const LoginForm = () => {
                   type="password"
                   name="password"
                   required
-                  maxLength={16}
-                  minLength={16}
-                  placeholder="Contraseña Alfanumérica (16)"
+                  maxLength={20}
+                  minLength={9}
+                  placeholder="Contraseña Alfanumérica"
                   autoComplete="current-password"
                   className="w-full pl-12 pr-4 py-3.5 bg-black/30 border border-white/10 hover:border-white/20 rounded-2xl text-white placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent transition-all backdrop-blur-md shadow-inner text-sm tracking-widest"
                 />
@@ -114,7 +118,7 @@ const LoginForm = () => {
               <button
                 type="submit"
                 disabled={isPending || state.success}
-                className="relative w-full flex items-center justify-center py-4 px-4 border border-transparent rounded-2xl text-sm font-bold text-white bg-gradient-to-r from-blue-600/80 to-blue-500/80 hover:from-blue-500 hover:to-blue-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 focus:ring-offset-black/50 transition-all drop-shadow-[0_4px_15px_rgba(59,130,246,0.3)] disabled:opacity-70 disabled:cursor-not-allowed group overflow-hidden">
+                className="relative w-full flex items-center justify-center py-4 px-4 border border-transparent rounded-2xl text-sm font-bold text-white bg-to-r from-blue-600/80 to-blue-500/80 hover:from-blue-500 hover:to-blue-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 focus:ring-offset-black/50 transition-all drop-shadow-[0_4px_15px_rgba(59,130,246,0.3)] disabled:opacity-70 disabled:cursor-not-allowed group overflow-hidden">
                 {/* Advanced glow liquid effect on hover */}
                 <div className="absolute inset-0 w-full h-full bg-white/10 -translate-x-full group-hover:animate-shimmer transition-transform pointer-events-none" />
 

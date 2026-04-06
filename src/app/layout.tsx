@@ -15,14 +15,27 @@ export const metadata: Metadata = {
   description: 'Rick And Morty Character Lab',
 };
 
+import StoreProvider from '@/store/StoreProvider';
+import { StarfieldBackground } from '@/components/ui/starfield';
+import { Toaster } from 'sonner';
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${cn('h-full', 'antialiased', poppins.variable, 'font-sans', geist.variable)} dark`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${cn('antialiased', poppins.variable, 'font-sans', geist.variable)} dark`}>
+      <body className="main-body-character ">
+        <StarfieldBackground>
+          <div className="main-container w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+            <StoreProvider>
+              {children}
+              <Toaster position="bottom-center" richColors closeButton />
+            </StoreProvider>
+          </div>
+        </StarfieldBackground>
+      </body>
     </html>
   );
 }

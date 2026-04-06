@@ -1,0 +1,90 @@
+.loaderOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: #050505;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  items-center: center;
+  gap: 2.5rem;
+  z-index: 10;
+}
+
+.logoCircle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rings {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.centerIcon {
+  position: relative;
+  background: rgba(151, 206, 76, 0.05);
+  padding: 1rem;
+  border-radius: 50%;
+  border: 1px solid rgba(151, 206, 76, 0.2);
+  filter: drop-shadow(0 0 10px rgba(151, 206, 76, 0.3));
+}
+
+.statusBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 240px;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0;
+}
+
+.progressBar {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #97ce4c;
+  box-shadow: 0 0 10px #97ce4c;
+}
+
+.subtitle {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.05em;
+}
+
+.glow {
+  position: absolute;
+  width: 50vw;
+  height: 50vh;
+  background: radial-gradient(circle, rgba(151, 206, 76, 0.08) 0%, transparent 70%);
+  filter: blur(80px);
+  z-index: 0;
+  pointer-events: none;
+}

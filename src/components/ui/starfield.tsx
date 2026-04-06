@@ -151,8 +151,8 @@ export function StarfieldBackground({ className, children, count = 400, speed = 
   }, [count, speed, starColor, twinkle]);
 
   return (
-    <div ref={containerRef} className={cn('fixed inset-0 overflow-hidden bg-[#0a0a0f]', className)}>
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
+    <div ref={containerRef} className={cn('relative min-h-screen w-full bg-[#0a0a0f]', className)}>
+      <canvas ref={canvasRef} className="absolute inset-0 pointer-events-none" style={{ height: '100%', width: '100%' }} />
 
       {/* Subtle blue nebula glow */}
       <div
@@ -172,7 +172,7 @@ export function StarfieldBackground({ className, children, count = 400, speed = 
       />
 
       {/* Content layer */}
-      {children && <div className="relative z-10 h-full w-full">{children}</div>}
+      {children && <div className="relative z-10 w-full">{children}</div>}
     </div>
   );
 }
